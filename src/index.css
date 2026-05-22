@@ -1,0 +1,37 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap");
+
+:root {
+  /* --- VOLCANIC OBSIDIAN BASE --- */
+  --matte-black: #060709; /* Deep, deep obsidian */
+  --shadow-slate: #111216; /* Slightly lighter charcoal */
+  --moonlight-silver: #f5f4f0; /* Keeps high-contrast white */
+
+  /* --- CHANGED: Icy Ocean Pounamu (Cultural Tech Green/Teal) --- */
+  --pounamu-green: #6fa099;
+  --pounamu-glow: rgba(111, 160, 153, 0.45);
+  --pounamu-dim: rgba(111, 160, 153, 0.08);
+
+  --scorched-ash: #ffffff; /* Text is white in logo, keep it white here */
+  /* Cooled down subtext to match the volcanic stone vibe */
+  --jade-subtext: #909da0;
+
+  --font-primary: "Orbitron", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--matte-black);
+  color: var(--scorched-ash);
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}

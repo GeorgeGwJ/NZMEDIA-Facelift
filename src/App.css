@@ -1,0 +1,187 @@
+/* ==========================================================================
+   GLOBAL THEME ENGINE: DYNAMIC VARIABLES
+   ========================================================================== */
+:root[data-theme="dark"] {
+  --app-bg-base: #060709; /* Pitch Black */
+  --app-text: #ffffff;
+  --emulator-bg: #000000;
+
+  --dark-mesh-opacity: 1;
+  --light-mesh-opacity: 0;
+
+  /* THEME ACCENTS: NEON TEAL */
+  --theme-color-1: #00ffcc;
+  --theme-color-2: #0088ff;
+  --theme-glow-1: rgba(0, 255, 204, 0.25);
+  --theme-glow-2: rgba(0, 136, 255, 0.25);
+  --theme-text-shadow:
+    -4px 0 15px rgba(0, 255, 204, 0.8), 4px 0 15px rgba(0, 136, 255, 0.8),
+    0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+:root[data-theme="light"] {
+  --app-bg-base: #f4f5f7; /* Crisp Light */
+  --app-text: #121212;
+  --emulator-bg: #ffffff;
+
+  --dark-mesh-opacity: 0;
+  --light-mesh-opacity: 1;
+
+  /* THEME ACCENTS: VIBRANT PURPLE & PINK */
+  --theme-color-1: #d500ff;
+  --theme-color-2: #ff0066;
+  --theme-glow-1: rgba(
+    213,
+    0,
+    255,
+    0.35
+  ); /* High opacity to punch through light mode */
+  --theme-glow-2: rgba(255, 0, 102, 0.35);
+  --theme-text-shadow: none; /* Flips text dark, removes neon glow for readability */
+}
+
+/* Force readbility on specific text elements in light mode */
+[data-theme="light"] .mana-quote,
+[data-theme="light"] .brand-text-long {
+  color: #121212 !important;
+  text-shadow: none !important;
+}
+
+/* ==========================================================================
+   GLOBAL APP WRAPPER
+   ========================================================================== */
+.ocean-container {
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: var(--app-bg-base);
+  color: var(--app-text);
+  position: relative;
+  transition:
+    background-color 0.8s ease,
+    color 0.8s ease;
+  z-index: 1;
+}
+
+/* SMOOTH CROSSFADING GLOW MESHES */
+.ocean-container::before,
+.ocean-container::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.8s ease;
+}
+
+/* Dark Mode Mesh: Ambient Teal Glow */
+.ocean-container::before {
+  background:
+    radial-gradient(
+      circle at 15% 60%,
+      rgba(0, 255, 204, 0.15),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(0, 136, 255, 0.15),
+      transparent 50%
+    ),
+    radial-gradient(circle at 50% 0%, rgba(0, 255, 204, 0.05), transparent 30%);
+  opacity: var(--dark-mesh-opacity);
+}
+
+/* Light Mode Mesh: Vibrant Purple/Pink Glow */
+.ocean-container::after {
+  background:
+    radial-gradient(
+      circle at 15% 60%,
+      rgba(213, 0, 255, 0.25),
+      transparent 55%
+    ),
+    radial-gradient(circle at 85% 30%, rgba(255, 0, 102, 0.25), transparent 55%);
+  opacity: var(--light-mesh-opacity);
+}
+
+/* ==========================================================================
+   THE HARDWARE EMULATOR SHELL (Mobile View)
+   ========================================================================== */
+.ocean-container.forced-mobile-view {
+  max-width: 428px !important;
+  height: 860px !important;
+  margin: 3vh auto !important;
+
+  border: 12px solid transparent !important;
+  border-radius: 45px !important;
+
+  /* Bezel uses the dynamic variables! */
+  background:
+    linear-gradient(var(--emulator-bg), var(--emulator-bg)) padding-box,
+    linear-gradient(135deg, var(--theme-color-1) 0%, var(--theme-color-2) 100%)
+      border-box !important;
+
+  /* Emulator outer neon cast uses dynamic variables! */
+  box-shadow:
+    -15px 15px 45px var(--theme-glow-1),
+    15px -15px 45px var(--theme-glow-2),
+    0 30px 60px rgba(0, 0, 0, 0.9) !important;
+
+  position: relative;
+}
+
+/* ==========================================================================
+   SLEEK CUSTOM SCROLLBAR
+   ========================================================================== */
+.ocean-container.forced-mobile-view::-webkit-scrollbar {
+  width: 5px;
+}
+
+.ocean-container.forced-mobile-view::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.ocean-container.forced-mobile-view::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--theme-color-1) 0%,
+    var(--theme-color-2) 100%
+  );
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   BENTO BOX GRID LAYOUT ENGINE
+   ========================================================================== */
+.bento-grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  .bento-grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .bento-grid-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.ocean-container.forced-mobile-view .bento-grid-container {
+  grid-template-columns: 1fr !important;
+  gap: 1.5rem;
+}

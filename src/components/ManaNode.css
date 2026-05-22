@@ -1,0 +1,373 @@
+/* ==========================================================================
+   SECTION 1: HARDWARE ACCELERATED CHASSIS & AMBIENT SHIFT MATRIXES
+   ========================================================================== */
+.mana-card {
+  position: relative;
+  background: rgba(14, 16, 20, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.01) 40%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.06),
+    0 12px 45px rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  padding: 2.2rem;
+  border-radius: 16px;
+  cursor: pointer;
+  overflow: hidden;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  font-family: var(--font-primary, "Orbitron", sans-serif);
+}
+
+.mana-card:hover {
+  transform: translateY(-6px);
+  background: rgba(18, 20, 26, 0.8);
+  background-image: linear-gradient(
+    135deg,
+    rgba(0, 255, 204, 0.08) 0%,
+    rgba(255, 51, 102, 0.02) 45%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    0 20px 55px rgba(0, 0, 0, 0.95),
+    -6px 0 30px rgba(255, 51, 102, 0.18),
+    6px 0 30px rgba(0, 255, 204, 0.18);
+}
+
+.node-drawer-expanded {
+  border-color: rgba(0, 255, 204, 0.4);
+  background: rgba(18, 20, 26, 0.9);
+  box-shadow:
+    inset 0 1px 1px rgba(0, 255, 204, 0.25),
+    0 25px 65px rgba(0, 0, 0, 0.98),
+    -10px 0 45px rgba(255, 51, 102, 0.25),
+    10px 0 45px rgba(0, 255, 204, 0.25);
+}
+
+/* ==========================================================================
+   SECTION 2: MESH GRAPHICS WRAPPERS & EDGE VIGNETTES
+   ========================================================================== */
+.card-image-canvas {
+  width: calc(100% + 4.4rem);
+  margin-top: -2.2rem;
+  margin-left: -2.2rem;
+  margin-bottom: 1.5rem;
+  height: 165px;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card-mesh-texture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.mana-card:hover .card-mesh-texture {
+  transform: scale(1.06);
+}
+
+.card-image-vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 35%,
+    rgba(14, 16, 20, 0.95) 100%
+  );
+}
+
+.mana-glow-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 16px;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 1;
+}
+
+.mana-card:hover .mana-glow-border {
+  box-shadow:
+    inset -5px 0 15px rgba(255, 51, 102, 0.12),
+    inset 5px 0 15px rgba(0, 255, 204, 0.12),
+    -2px 0 10px rgba(255, 51, 102, 0.25),
+    2px 0 10px rgba(0, 255, 204, 0.25);
+}
+
+/* ==========================================================================
+   SECTION 3: ITEM TEXT TYPOGRAPHY SYSTEMS AND HEIGHT CONTROL HINGES
+   ========================================================================== */
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 5;
+}
+
+.node-pill-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  background: rgba(0, 255, 204, 0.05);
+  color: #00ffcc;
+  border-left: 2px solid #00ffcc;
+}
+
+.expansion-chevron-indicator {
+  font-size: 0.7rem;
+  color: #444;
+  transition:
+    transform 0.4s ease,
+    color 0.3s ease;
+}
+
+.mana-card:hover .expansion-chevron-indicator {
+  color: #00ffcc;
+}
+
+.rotated-active {
+  transform: rotate(180deg);
+  color: #ff3366 !important;
+}
+
+.mana-card h3 {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  background: linear-gradient(90deg, #ff3366 0%, #00ffcc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  z-index: 5;
+}
+
+.summary-text-wrapper {
+  position: relative;
+  overflow: hidden;
+  max-height: 4.5rem;
+  transition: max-height 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 5;
+  margin-bottom: 1rem;
+}
+
+.summary-clamping-disabled {
+  max-height: 1500px !important;
+}
+
+.summary {
+  color: #94a3b8;
+  line-height: 1.6;
+  font-size: 0.86rem;
+  font-family: "Inter", sans-serif;
+  margin: 0 0 1rem 0;
+  text-align: justify;
+}
+
+.extended-narrative-paragraph-block {
+  font-family: "Inter", sans-serif;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 0;
+  padding-top: 0.5rem;
+  text-align: justify;
+  animation: slideDrawerPanel 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+/* ==========================================================================
+   SECTION 4: CHROMATIC MARKETING CAPTURE FUNNEL DESIGN
+   ========================================================================== */
+.node-internal-drawer {
+  overflow: hidden;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+  position: relative;
+  z-index: 5;
+}
+
+.drawer-slide-open {
+  animation: slideDrawerPanel 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes slideDrawerPanel {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.drawer-divider-line {
+  height: 1px;
+  background: linear-gradient(to right, #ff3366, #00ffcc, rgba(0, 0, 0, 0));
+  margin-bottom: 1.2rem;
+}
+
+.drawer-technical-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12rem;
+  color: #ff3366;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.conversion-instructions-text {
+  font-family: "Inter", sans-serif;
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin-bottom: 1.2rem;
+}
+
+/* SQUISH PREVENTION FOR INPUT & BUTTON ROW */
+.inline-input-bridge-wrap {
+  display: flex !important;
+  width: 100% !important;
+  gap: 0.5rem !important;
+  align-items: center !important;
+}
+
+.chromatic-gradient-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 51, 102, 0.05) 0%,
+    rgba(0, 255, 204, 0.05) 100%
+  ) !important;
+  border: 1px solid rgba(0, 255, 204, 0.25) !important;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+/* AUTO-STRETCH INPUT PORTION */
+.funnel-stealth-input {
+  flex: 1 !important;
+  min-width: 0 !important;
+  background: rgba(6, 7, 9, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  color: #fff;
+  padding: 0.85rem 1.2rem;
+  font-size: 0.85rem;
+  font-family: "Inter", sans-serif;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.funnel-stealth-input:focus {
+  border-color: #00ffcc;
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.15);
+}
+
+/* COMPRESSED COMPACT SUBMIT BUTTON */
+.funnel-neon-submit-btn {
+  width: auto !important;
+  min-width: 100px !important;
+  white-space: nowrap !important;
+  background: #00ffcc;
+  color: #060709;
+  border: none;
+  font-weight: 800;
+  font-family: var(--font-primary);
+  font-size: 0.7rem;
+  letter-spacing: 0.05rem;
+  padding: 0.85rem 1.2rem !important; /* Matches input height while keeping width tight */
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.funnel-neon-submit-btn:hover {
+  background: #ffffff;
+  box-shadow: 0 0 15px #ffffff;
+  color: #ff3366;
+}
+
+.chromatic-success-glow {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 51, 102, 0.12) 0%,
+    rgba(0, 255, 204, 0.12) 100%
+  ) !important;
+  border: 1px solid rgba(0, 255, 204, 0.45) !important;
+  box-shadow:
+    0 0 25px rgba(0, 255, 204, 0.2),
+    inset 0 0 15px rgba(255, 51, 102, 0.1) !important;
+  padding: 1.5rem 1.2rem;
+  margin-top: 1rem;
+  border-radius: 8px;
+}
+
+.validation-blink-indicator {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1rem;
+  color: #00ffcc;
+  display: block;
+  margin-bottom: 0.8rem;
+  text-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+}
+
+.validation-subtext {
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.validation-subtext strong {
+  color: #00ffcc;
+}
+
+.card-lower-deck {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  position: relative;
+  z-index: 5;
+}
+
+.card-lower-deck span {
+  color: #555;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+  transition: color 0.3s ease;
+}
+
+.mana-card:hover .card-lower-deck span {
+  color: #94a3b8;
+}
