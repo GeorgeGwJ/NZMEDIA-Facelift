@@ -2,6 +2,70 @@ import React, { useState, useEffect, useRef } from "react";
 import HeroSearch from "./HeroSearch";
 import "./HeroCarousel.css";
 
+import Logo1 from "../assets/Logo1.jpeg";
+import Logo5 from "../assets/Logo5.jpeg";
+import Logo6 from "../assets/Logo6.jpeg";
+import Logo7 from "../assets/Logo7.jpeg";
+import Logo8 from "../assets/Logo8.jpeg";
+import Logo9 from "../assets/Logo9.jpeg";
+import Logo10 from "../assets/Logo10.jpeg";
+import Logo11 from "../assets/Logo11.jpeg";
+import Logo12 from "../assets/Logo12.jpeg";
+import Logo15 from "../assets/Logo15.jpeg";
+
+const textNodes = [
+  {
+    tag: "Mana Node 01 // Core",
+    quote: "STRATEGIC LEADERSHIP FOR DISRUPTIVE MARKETS",
+    image: Logo1,
+  },
+  {
+    tag: "Mana Node 02 // Growth",
+    quote: "DATA-DRIVEN INSIGHTS, CULTURALLY GROUNDED",
+    image: Logo5,
+  },
+  {
+    tag: "Mana Node 03 // Network",
+    quote: "UNIFIED ECOSYSTEMS OF CREATIVE EXCELLENCE",
+    image: Logo6,
+  },
+  {
+    tag: "Mana Node 04 // Security",
+    quote: "ENTERPRISE-GRADE IMMUTABLE SHIELDING",
+    image: Logo7,
+  },
+  {
+    tag: "Mana Node 05 // Synthesis",
+    quote: "CROSS-PLATFORM ARCHITECTURAL SYNERGY",
+    image: Logo8,
+  },
+  {
+    tag: "Mana Node 06 // Evolution",
+    quote: "CONTINUOUS MACHINE LEARNING INTEGRATION",
+    image: Logo9,
+  },
+  {
+    tag: "Mana Node 07 // Operations",
+    quote: "FRICTIONLESS GLOBAL SCALABILITY",
+    image: Logo10,
+  },
+  {
+    tag: "Mana Node 08 // Vision",
+    quote: "PREDICTIVE ALGORITHMIC FORECASTING",
+    image: Logo11,
+  },
+  {
+    tag: "Mana Node 09 // Integration",
+    quote: "SEAMLESS API DATALAKE BRIDGING",
+    image: Logo12,
+  },
+  {
+    tag: "Mana Node 10 // Horizon",
+    quote: "PIONEERING THE NEXT DIGITAL FRONTIER",
+    image: Logo15,
+  },
+];
+
 const HeroCarousel = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isCarouselActive, setIsCarouselActive] = useState(true);
@@ -12,59 +76,6 @@ const HeroCarousel = () => {
 
   const isScrollingRef = useRef(false);
   const isCarouselActiveRef = useRef(true);
-
-  const textNodes = [
-    {
-      tag: "Mana Node 01 // Core",
-      quote: "STRATEGIC LEADERSHIP FOR DISRUPTIVE MARKETS",
-      image: "/src/assets/Logo1.jpeg",
-    },
-    {
-      tag: "Mana Node 02 // Growth",
-      quote: "DATA-DRIVEN INSIGHTS, CULTURALLY GROUNDED",
-      image: "/src/assets/Logo5.jpeg",
-    },
-    {
-      tag: "Mana Node 03 // Network",
-      quote: "UNIFIED ECOSYSTEMS OF CREATIVE EXCELLENCE",
-      image: "/src/assets/Logo6.jpeg",
-    },
-    {
-      tag: "Mana Node 04 // Security",
-      quote: "ENTERPRISE-GRADE IMMUTABLE SHIELDING",
-      image: "/src/assets/Logo7.jpeg",
-    },
-    {
-      tag: "Mana Node 05 // Synthesis",
-      quote: "CROSS-PLATFORM ARCHITECTURAL SYNERGY",
-      image: "/src/assets/Logo8.jpeg",
-    },
-    {
-      tag: "Mana Node 06 // Evolution",
-      quote: "CONTINUOUS MACHINE LEARNING INTEGRATION",
-      image: "/src/assets/Logo9.jpeg",
-    },
-    {
-      tag: "Mana Node 07 // Operations",
-      quote: "FRICTIONLESS GLOBAL SCALABILITY",
-      image: "/src/assets/Logo10.jpeg",
-    },
-    {
-      tag: "Mana Node 08 // Vision",
-      quote: "PREDICTIVE ALGORITHMIC FORECASTING",
-      image: "/src/assets/Logo11.jpeg",
-    },
-    {
-      tag: "Mana Node 09 // Integration",
-      quote: "SEAMLESS API DATALAKE BRIDGING",
-      image: "/src/assets/Logo12.jpeg",
-    },
-    {
-      tag: "Mana Node 10 // Horizon",
-      quote: "PIONEERING THE NEXT DIGITAL FRONTIER",
-      image: "/src/assets/Logo15.jpeg",
-    },
-  ];
 
   // Sync primitive state parameters to reference hooks for cross-thread async lookups
   useEffect(() => {

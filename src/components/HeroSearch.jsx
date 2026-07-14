@@ -3,6 +3,23 @@
 // ==========================================================================
 import React, { useState } from "react";
 
+const searchMap = {
+  growth: "node-growth-marketing-summit",
+  marketing: "node-growth-marketing-summit",
+  summit: "node-growth-marketing-summit",
+  data: "node-big-data-cloud-analytics",
+  cloud: "node-big-data-cloud-analytics",
+  analytics: "node-big-data-cloud-analytics",
+  social: "node-omni-channel-social-engine",
+  automation: "node-omni-channel-social-engine",
+  react: "node-high-performance-react-19",
+  bootcamp: "node-high-performance-react-19",
+  ai: "node-autonomous-ai-agents",
+  agents: "node-autonomous-ai-agents",
+  funnel: "node-funnel-ui-mapping",
+  mapping: "node-funnel-ui-mapping",
+};
+
 const HeroSearch = () => {
   const [query, setQuery] = useState("");
 
@@ -11,24 +28,6 @@ const HeroSearch = () => {
     const normalizedQuery = query.toLowerCase().trim();
 
     // ==========================================================================
-    // DICTIONARY DEFINITIONS MAPPING KEYWORDS TO ELEMENT DOM TARGETS
-    // ==========================================================================
-    const searchMap = {
-      growth: "node-growth-marketing-summit",
-      marketing: "node-growth-marketing-summit",
-      summit: "node-growth-marketing-summit",
-      data: "node-big-data-cloud-analytics",
-      cloud: "node-big-data-cloud-analytics",
-      analytics: "node-big-data-cloud-analytics",
-      social: "node-omni-channel-social-engine",
-      automation: "node-omni-channel-social-engine",
-      react: "node-high-performance-react-19",
-      bootcamp: "node-high-performance-react-19",
-      ai: "node-autonomous-ai-agents",
-      agents: "node-autonomous-ai-agents",
-      funnel: "node-funnel-ui-mapping",
-      mapping: "node-funnel-ui-mapping",
-    };
 
     // ==========================================================================
     // VIEWPORT SMOOTH SCROLL JUMP ARCHITECTURE

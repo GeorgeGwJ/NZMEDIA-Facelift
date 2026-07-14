@@ -43,26 +43,13 @@ const Navbar = ({ toggleMobileView, isMobileView, toggleTheme, theme }) => {
             {isMobileView ? (
               <Monitor
                 size={16}
-                className="btn-icon-element"
+                className="btn-icon-element desktop-only-icon"
                 style={{ pointerEvents: "none" }}
               />
             ) : (
               <Smartphone
                 size={16}
-                className="btn-icon-element"
-                style={{ pointerEvents: "none" }}
-              />
-            )}
-            {isMobileView ? (
-              <Monitor
-                size={16}
-                className="desktop-only-icon"
-                style={{ pointerEvents: "none" }}
-              />
-            ) : (
-              <Smartphone
-                size={16}
-                className="desktop-only-icon"
+                className="btn-icon-element desktop-only-icon"
                 style={{ pointerEvents: "none" }}
               />
             )}

@@ -13,8 +13,9 @@ const ManaNode = ({
   date,
   location,
   cardImage,
+  isExpanded,
+  onToggle,
 }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -24,7 +25,7 @@ const ManaNode = ({
   const toggleDrawer = (e) => {
     // Halts panel closure triggers if user is actively entering text fields inside the form
     if (e.target.closest(".drawer-lead-capture-form")) return;
-    setIsExpanded(!isExpanded);
+    if (onToggle) onToggle();
   };
 
   const handleLeadSubmit = (e) => {
